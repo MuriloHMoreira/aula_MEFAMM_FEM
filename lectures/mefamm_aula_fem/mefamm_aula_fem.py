@@ -184,7 +184,7 @@ def _(mo):
 
 
     capa("Final", "Fundamentos dos Elementos Finitos", "02/2026",
-         qr="https://SEU-USUARIO.github.io/SEU-REPO/")
+         qr="https://murilohmoreira.github.io/aula_MEFAMM_FEM/mefamm_aula_fem/slides/")
     return (encerramento,)
 
 
@@ -399,16 +399,20 @@ def _(mo, np, plt):
         _ax.grid(ls=':', zorder=0)
 
 
-    mo.vstack([
+    grafico_elementos = mo.vstack([
         mo.md(r"""
               Cada **elemento** é delimitado por **nós** em seus **vértices**:
               """),
         mo.center(_fig),
     ])
+    grafico_elementos
+    return (grafico_elementos,)
 
 
 @app.cell
-def _(mo):
+def _(grafico_elementos, mo):
+    # Garante que o fragmento do gráfico seja registrado antes do texto no export WASM.
+    _ = grafico_elementos
     mo.md(r"""
     O nó é o ponto de conexão entre os elementos vizinhos. Veremos também que os **nós são cruciais** para o funcionamento do método dos elementos finitos.
     """)
