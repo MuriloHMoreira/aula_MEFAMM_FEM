@@ -1,0 +1,315 @@
+/* ==========================================================================
+   custom.css — tema marimo para aulas DEMa/UFSCar
+   Texto: Atkinson Hyperlegible Next SemiBold | Código: JetBrains Mono
+   Ícones: Symbols Nerd Font (fallback automático em qualquer texto/código)
+   Uso: app = marimo.App(css_file="custom.css")  (ou campo "Custom CSS")
+   ========================================================================== */
+
+/* --- 1. Fontes -------------------------------------------------------------
+   O @import funciona online (edição, apresentação e HTML exportado).
+   Se você instalar as fontes no sistema, o navegador usa as locais
+   (mesmos nomes de família), inclusive offline. */
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
+
+/* Symbols Nerd Font: só PUA (ícones). Prefere a fonte instalada localmente;
+   cai para o CDN se não houver. */
+@font-face {
+  font-family: "Symbols Nerd Font";
+  src: local("Symbols Nerd Font"),
+       local("Symbols Nerd Font Mono"),
+       local("SymbolsNerdFont-Regular"),
+       url("https://cdn.jsdelivr.net/gh/ryanoasis/nerd-fonts@v3.4.0/patched-fonts/NerdFontsSymbolsOnly/SymbolsNerdFont-Regular.ttf") format("truetype");
+  unicode-range: U+23FB-23FE, U+2665, U+26A1, U+2B58, U+E000-F8FF, U+F0000-FFFFD;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("./fontes/AtkinsonHyperlegible-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("./fontes/AtkinsonHyperlegible-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root,
+.marimo {
+  --marimo-text-font:
+    "Atkinson Hyperlegible Next", "Atkinson Hyperlegible",
+    "Symbols Nerd Font", system-ui, sans-serif;
+  --marimo-heading-font:
+    "Atkinson Hyperlegible Next", "Atkinson Hyperlegible",
+    "Symbols Nerd Font", system-ui, sans-serif;
+  --marimo-monospace-font:
+    "JetBrains Mono", "JetBrainsMono Nerd Font",
+    "Symbols Nerd Font", ui-monospace, monospace;
+  --font-sans:
+    "Atkinson Hyperlegible Next", "Atkinson Hyperlegible",
+    "Symbols Nerd Font", system-ui, sans-serif;
+}
+
+
+/* --- 2. Paleta (amostrada dos slides) ------------------------------------ */
+:root {
+  --dema-navy:        #001e55;  /* linhas duplas, nome, títulos */
+  --dema-blue:        #2374ff;  /* barra lateral, subtítulos */
+  --dema-cyan:        #2fcbff;  /* cabeçalho "ACC" */
+  --dema-green:       #34aa66;  /* barra "Classificação" */
+  --dema-green-soft:  #e9ffd7;
+  --dema-pink:        #ee79e8;  /* cabeçalho "Síntese" */
+  --dema-purple:      #7f27e0;
+  --dema-bg-soft:     #e3f0f5;  /* fundo azul claro do enunciado */
+  --dema-hit:         #ffffb9;  /* destaque amarelo (linhas da tabela) */
+  --dema-hit-green:   #c3ddc7;  /* alternativa correta */
+  --dema-box-orange:  #fff0c5;
+  --dema-box-blue:    #d5dff1;
+  --dema-box-green:   #deeed4;
+  --dema-box-red:     #fdb6a9;
+  --dema-box-yellow:  #f4ffb7;
+
+}
+
+/* --- 3. Peso semibold no texto ------------------------------------------- */
+body,
+.markdown,
+.prose,
+.marimo-output {
+  font-weight: 400;
+}
+b, strong, .markdown strong { font-weight: 800; }
+
+/* Código: peso normal, ligaduras do JetBrains Mono ligadas */
+code, pre, .cm-editor, .cm-content, .cm-gutters {
+  font-family: var(--marimo-monospace-font);
+  font-weight: 400;
+  font-variant-ligatures: contextual;
+}
+
+/* --- 4. Títulos no estilo dos slides ------------------------------------- */
+.markdown h1 {
+  color: var(--dema-navy);
+  font-weight: 800;
+  padding-bottom: 0.25em;
+  /* linha dupla azul-marinho, como na capa */
+  border-bottom: 6px double var(--dema-navy);
+}
+.markdown h2 {
+  color: var(--dema-blue);
+  font-weight: 800;
+  border-left: 8px solid var(--dema-blue);
+  padding-left: 0.5em;
+}
+.markdown h3 {
+  color: var(--dema-green);
+  font-weight: 800;
+}
+.markdown a { color: var(--dema-blue); }
+.markdown blockquote {
+  border-left: 6px solid var(--dema-purple);
+  background: var(--dema-box-blue);
+  padding: 0.4em 1em;
+}
+.markdown :not(pre) > code {
+  background: var(--dema-bg-soft);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+::selection { background: var(--dema-hit); color: #000; }
+
+/* --- 5. Blocos reutilizáveis (use em mo.md com <div class="...">) --------- */
+.slide-header {                /* faixa de título de seção */
+  background: var(--dema-cyan);
+  color: #000;
+  font-weight: 800;
+  font-size: 1.6em;
+  padding: 0.3em 0.6em;
+  border-bottom: 4px solid var(--dema-blue);
+  border-left: 12px solid var(--dema-blue);
+}
+.slide-header.green  { background: var(--dema-green-soft); border-color: var(--dema-green); }
+.slide-header.pink   { background: var(--dema-pink);       border-color: var(--dema-purple); }
+
+.box {                         /* caixas da "Síntese da aula" */
+  border: 3px solid var(--dema-navy);
+  border-radius: 4px;
+  padding: 0.5em 0.8em;
+  margin: 0.4em 0;
+}
+.box.orange { background: var(--dema-box-orange); border-color: #ffc000; }
+.box.blue   { background: var(--dema-box-blue);   border-color: var(--dema-purple); }
+.box.green  { background: var(--dema-box-green);  border-color: #65a33e; }
+.box.red    { background: var(--dema-box-red);    border-color: #ff0000; }
+.box.yellow { background: var(--dema-box-yellow); border-color: #f7f200; }
+.box.ok     { background: var(--dema-hit-green);  border-color: #000; }  /* resposta correta */
+
+.hit { background: var(--dema-hit); }   /* realce amarelo */
+
+/* --- 6. Ícones Nerd Font ---------------------------------------------------
+   Como "Symbols Nerd Font" está na pilha de fontes, glifos coladas direto
+   no texto/código já funcionam. A classe .nf é opcional (tamanho/alinhamento). */
+.nf {
+  font-family: "Symbols Nerd Font", var(--marimo-text-font);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+  vertical-align: -0.1em;
+}
+
+/* --- 7. Modo escuro: clareia o que ficaria ilegível ---------------------- */
+.dark .markdown h1 { color: #9db8ff; border-color: #9db8ff; }
+.dark .markdown h2 { color: #6ea0ff; border-color: #6ea0ff; }
+.dark .markdown h3 { color: #5fd18f; }
+.dark .markdown a  { color: #6ea0ff; }
+.dark .markdown blockquote,
+.dark .markdown :not(pre) > code { background: #1f2a44; }
+.dark .box, .dark .slide-header { color: #000; }
+
+/* --- 8. Tamanho da UI -------------------------------------------------------
+   A UI do Marimo usa rem (Tailwind), então escalar o html aumenta tudo junto:
+   menus, botões, rótulos, espaçamentos. 100% = 16px. Ajuste --ui-scale. */
+:root { --ui-scale: 118%; }
+/* html { font-size: var(--ui-scale); } */
+
+/* Saída dos slides/markdown um pouco maior que a UI (para projetar) */
+/* .markdown { font-size: 1.15rem; line-height: 1.55; } */
+
+/* Código no editor: o tamanho padrão fica em Settings (font size do editor).
+   Se quiser forçar por CSS, descomente: */
+/* .cm-editor, .cm-content { font-size: 1.05rem !important; } */
+
+/* --- 9. Capa das aulas (.capa) -----------------------------------------------
+   Slide 16:9 que escala com a largura (unidades cqw). Gerado por capa() no notebook. */
+.capa {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #fff;
+  color: #000;
+  font-family: var(--marimo-text-font), sans-serif;
+  font-weight: 800;
+  overflow: hidden;
+}
+.capa > * { position: absolute; }
+.capa .logo-esq, .capa .logo-dir { display: flex; align-items: center; }
+.capa .logo-esq { left: 2.3cqw; top: 2cqw; width: 11cqw; height: 7cqw; }
+.capa .logo-dir { right: 0.8cqw; top: 1.4cqw; width: 16cqw; height: 7.6cqw; justify-content: flex-end; }
+.capa .logo-esq img, .capa .logo-dir img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.capa .cab {
+  left: 17.5cqw; right: 17.5cqw; top: 0; height: 22%;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; font-size: 2.15cqw; line-height: 1.2;
+}
+.capa .regua { left: 0; right: 0; height: 1.1cqw; border-top: 0.9cqw double #001e55; border-bottom: 0; }
+.capa .regua.r1 { top: 27%; }
+.capa .regua.r2 { top: 67%; }
+.capa .titulo {
+  left: 6cqw; right: 6cqw; top: 29%; height: 37%;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; font-size: 5.2cqw; line-height: 1.2; font-weight: 800;
+}
+.capa .titulo em { font-style: italic; }
+.capa .autor { right: 0.6cqw; top: 83%; color: #001e55; font-size: 2.2cqw; }
+.capa .data  { left: 0; right: 0; top: 92%; text-align: center; font-size: 2.3cqw; }
+
+@supports not (width: 1cqw) {
+  .capa .logo-esq { left: 2.3vw; top: 2vw; width: 11vw; height: 7vw; }
+  .capa .logo-dir { right: 0.8vw; top: 1.4vw; width: 16vw; height: 7.6vw; }
+  .capa .cab { left: 17.5vw; right: 17.5vw; font-size: 2.15vw; }
+  .capa .regua { height: 1.1vw; border-top: 0.9vw double #001e55; border-bottom: 0; }
+  .capa .titulo { left: 6vw; right: 6vw; font-size: 5.2vw; }
+  .capa .autor { right: 0.6vw; font-size: 2.2vw; }
+  .capa .data { font-size: 2.3vw; }
+}
+
+
+.fn a, a.fn-back { text-decoration: none; color: var(--dema-blue); font-weight: 800; }
+.fn-back { margin-left: 0.3em; }
+
+/* destaca o alvo depois do clique, nos dois sentidos */
+.fn a:target, .rodape span:target { background: var(--dema-hit); }
+
+/* --- 10. Slides: conteúdo alinhado ao topo (sem centralização vertical) --- */
+.mo-slide-content {
+  margin: 0 20px auto !important;
+  padding-top: 1rem;
+}
+
+
+/* --- 11. Cabeçalhos de slide (.sh) ------------------------------------------
+   Gerados por secao() no notebook. O tipo define as cores (intro, dev, pers,
+   sint, ref); a posição ("topo" ou "rodape") define o layout. */
+.sh {
+  --bg: #38d1ff;            /* faixa */
+  --rule: #2a7fff;          /* régua e barra lateral */
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  background: var(--bg);
+  color: #000;
+  font-weight: 800;
+  font-size: 1.7rem;
+  line-height: 1.2;
+  padding: 0.25em 0.6em;
+  border-left: 12px solid var(--rule);
+  border-bottom: 6px solid var(--rule);
+}
+.sh .sh-ico { font-family: "Symbols Nerd Font", var(--marimo-text-font); font-weight: 400; }
+.sh.rodape {                /* título embaixo, para slides de figura */
+  margin-top: 0.5rem;
+  border-bottom: 0;
+  border-top: 6px solid var(--rule);
+  font-size: 1.5rem;
+}
+.sh.intro { --bg: #38d1ff; --rule: #2a7fff; }   /* 1.x  */
+.sh.dev   { --bg: #ecffdc; --rule: #34aa66; }   /* 2.x  */
+.sh.pers  { --bg: #ffeb93; --rule: #9acd31; }   /* 3.1  */
+.sh.sint  { --bg: #f084eb; --rule: #8a2be4; }   /* 3.2  */
+.sh.ref   { --bg: #d9d9d9; --rule: #737373; }   /* 3.4  */
+.dark .sh { color: #000; }
+
+/* --- 12. Cabeçalho em tela cheia nos slides ----------------------------------
+   No app view de slides, o cabeçalho sangra até as bordas (compensa a margem
+   de 20px do .mo-slide-content) e a faixa vertical é pintada pelo contêiner do
+   slide, por regra <style> emitida por secao() (cores livres, sem hardcode). */
+[data-testid="slide-scroll-container"] .sh {
+  margin-left: -20px;
+  margin-right: -20px;
+  border-left: 0;
+  padding-left: 1.2rem;
+}
+.mo-slide-content:has(.sh:not(.rodape)) { padding-top: 0; }
+
+/* --- 14. Elementos de UI (sliders etc.) maiores nos slides -------------------
+   Os elementos <marimo-*> renderizam em shadow DOM com classes Tailwind (text-sm,
+   text-xs), então font-size de fora não alcança. `zoom` no host escala tudo dentro. */
+:root { --ui-zoom: 1.45; }
+marimo-ui-element:has(> marimo-slider)::part(label) {
+  font-style: normal;
+}
+[data-testid="slide-scroll-container"] marimo-ui-element:has(> marimo-slider) {
+  zoom: var(--ui-zoom);
+}
+
+
+/* Equações em bloco ($$...$$) dentro de mo.md.
+   A distância é controlada por célula com a variável --eq-gap. */
+.markdown > marimo-tex {
+  display: block;
+  margin-top: var(--eq-gap, 0px);
+  margin-bottom: var(--eq-gap-bottom, 0px);
+}
+
+
+.capa .qr { left: 2.3cqw; top: 70%; width: 17cqw; text-align: center; }
+.capa .qr-caixa { width: 10cqw; height: 10cqw; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
+.capa .qr-caixa.vazio { border: 0.25cqw dashed #001e55; }
+.capa .qr-caixa svg, .capa .qr-caixa img { width: 100%; height: 100%; }
+.capa .qr-legenda { margin-top: 0.5cqw; font-size: 1.5cqw; line-height: 1.2; color: #001e55; }

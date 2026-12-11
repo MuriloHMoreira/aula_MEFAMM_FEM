@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+_build_tmp.py
+__marimo__/
+.DS_Store
+.pytest_cache/
+docs/**/CLAUDE.md

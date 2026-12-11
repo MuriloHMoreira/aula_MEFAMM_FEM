@@ -1,0 +1,19 @@
+<style>.sh.sh-dup { display: none !important; }</style>
+<script>
+(() => {
+  const SKIP_IN_SLIDES = true;   // false = also apply in the slides layout
+  function dedupe() {
+    if (SKIP_IN_SLIDES && document.querySelector('.reveal')) return;
+    let previous = null;
+    document.querySelectorAll('.sh:not(.bottom)').forEach(el => {
+      const t = el.textContent.trim().replace(/\s+/g, ' ');
+      el.classList.toggle('sh-dup', t === previous);
+      previous = t;
+    });
+  }
+  let timer;
+  new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(dedupe, 100); })
+    .observe(document.body, { childList: true, subtree: true });
+  addEventListener('load', dedupe);
+})();
+</script>
