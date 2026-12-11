@@ -2655,41 +2655,30 @@ def _(SINTESE, mo, secao, slide):
     h9 = secao("4.", "Por trás da cortina: o que o ABAQUS faz além disso", "󰒓", *SINTESE)
 
     mo.vstack([slide(h9), mo.md(r"""
-    O que fizemos nesta aula é o **mesmo núcleo** que o ABAQUS usa: funções de forma, matriz de rigidez do elemento, montagem, condições de contorno e o sistema $\mathbf{K}\mathbf{u}=\mathbf{F}$.
+    O que fizemos nesta aula é a base que o ABAQUS usa: funções de forma para aproximar uma solução real, matriz de rigidez do elemento, montagem da matriz global, imposição das condições de contorno e o sistema $\mathbf{K}\mathbf{u}=\mathbf{F}$.
 
     As diferenças estão em como cada etapa é **generalizada** e **automatizada**:
     """).style({"--eq-gap": "-0.5em"})])
-    return (h9,)
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     | | **Nesta aula** | **No ABAQUS** |
-    |---|---|---|
+    |:---:|:---:|:---:|
     | **Matriz de rigidez** | Deduzida da física: a barra como mola, $N = EA\,\Delta u/L_e$ | Princípio dos trabalhos virtuais: $\mathbf{K}^{(e)}=\int \mathbf{B}^T\mathbf{D}\,\mathbf{B}\,dV$, integrada numericamente (quadratura de Gauss) no elemento de referência $\xi\in[-1,1]$ |
-    | **Solução** | $\mathbf{K}\mathbf{u}=\mathbf{F}$, resolvido uma vez | _Standard_: resíduo $\mathbf{R}(\mathbf{u})=\mathbf{F}_{ext}-\mathbf{F}_{int}(\mathbf{u})=\mathbf{0}$ por Newton-Raphson, em incrementos (no caso linear, converge em 1 iteração). _Explicit_: integração no tempo, sem $\mathbf{K}$ global |
-    | **Elementos** | Linha linear, 1 grau de liberdade por nó | Equivalente: T3D2 (3 GL por nó); além de integração reduzida, elementos híbridos, quadráticos... |
-    | **Condições de contorno** | Eliminação das linhas e colunas dos nós prescritos | Também elimina os GL prescritos; restrições e contato usam eliminação, multiplicadores de Lagrange ou penalidade |
+    | **Solução** | $\mathbf{K}\mathbf{u}=\mathbf{F}$, resolvido uma vez | _Standard_: resíduo $\mathbf{R}(\mathbf{u})=\mathbf{F}_{ext}-\mathbf{F}_{int}(\mathbf{u})=\mathbf{0}$ resolvido pelo método iterativo de Newton-Raphson, em incrementos (no caso linear, converge em 1 iteração) |
+    | **Elementos** | Linha linear, 1 grau de liberdade por nó | Diversos outros elementos com características distintas para cada aplicação |
+    | **Condições de contorno** | Eliminação das linhas e colunas dos nós prescritos | Também elimina os GL prescritos; restrições (MPC) e contato usam eliminação, multiplicadores de Lagrange ou penalidade |
+    | **Tensões** | $\sigma$ constante em cada elemento | Calculadas nos **pontos de integração** (os pontos de Gauss) |
+    | **Cargas distribuídas** | Forças nodais equivalentes $\int \phi_i\,q\,dx$ | **Igual!** É o que fazem `*DLOAD` e `GRAV` |
     """)
 
 
 @app.cell(hide_code=True)
-def _(h9, mo, slide):
-    mo.vstack([slide(h9), mo.md(r"""
-    | | **Nesta aula** | **No ABAQUS** |
-    |---|---|---|
-    | **Tensões** | $\sigma$ constante em cada elemento, a partir de $(u_1-u_0)/L_e$ | Calculadas nos **pontos de integração**; o contorno "suave" do _Viewer_ é extrapolado para os nós e promediado (pós-processamento!) |
-    | **Cargas distribuídas** | Forças nodais equivalentes $\int \phi_i\,q\,dx$ | **Igual!** É o que fazem `*DLOAD` e `GRAV` |
-    | **Exatidão nos nós** | Valores nodais iguais aos analíticos | Propriedade especial do elemento linear em 1D: em malhas 2D/3D, os nós também carregam erro de discretização |
-    | **Detalhes práticos** | SI explícito, índices a partir de 0, `np.linalg.solve`, $\mathbf{R}=\mathbf{K}\mathbf{u}-\mathbf{F}$ | Sem unidades (consistência é sua!), índices a partir de 1, _solver_ esparso, reações na saída `RF` |
-    """).style({"--eq-gap": "-0.5em"})])
-
-
-@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    <mark>O ABAQUS não faz nada "mágico": ele generaliza, para qualquer geometria e material, o mesmo caminho que percorremos à mão.</mark>
+    <mark>O ABAQUS não faz nada "mágico": ele generaliza, para qualquer geometria e material, o mesmo caminho que percorremos à mão. **Mas com muito mais eficiência!**</mark>
     """)
 
 
