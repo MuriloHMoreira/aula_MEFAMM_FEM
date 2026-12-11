@@ -137,7 +137,7 @@ def _(mo):
     def slide(cab, *partes, embaixo=False):
         return mo.vstack([*partes, cab] if embaixo else [cab, *partes])
 
-    return DEV, INTRO, PERS, secao, slide
+    return DEV, INTRO, PERS, SINTESE, secao, slide
 
 
 @app.cell
@@ -229,7 +229,7 @@ def _(mo):
 @app.cell
 def _(mo, nt):
     mo.md(rf"""
-    Esse documento serve tanto como _guia de aula_ como _material de estudo_ e _referência_, para qualquer **dúvida** ou **sugestão** **[clique aqui!](https://github.com/MuriloHMoreira/MEFAMM-Aula-FEM/issues){nt("Esse link aponta para uma página que cria um novo _issue_ no repositório onde esse material está salvo. Pense que é um fórum, onde cada _issue_ é um novo tema.")}**
+    Esse documento serve tanto como _guia de aula_ como _material de estudo_ e _referência_, para qualquer **dúvida** ou **sugestão** **[clique aqui!](https://github.com/MuriloHMoreira/aula_MEFAMM_FEM/issues/new){nt("Esse link aponta para uma página que cria um novo _issue_ no repositório onde esse material está salvo. Pense que é um fórum, onde cada _issue_ é um novo tema.")}**
 
     **Boa aula/leitura e bons estudos!**
     """)
@@ -2648,6 +2648,38 @@ def _(
     - O deslocamento do MEF é linear por trechos
     - Ao aumentar o número de elementos, a solução se aproxima da curva analítica
     - Neste problema, os deslocamentos nos nós coincidem com os valores analíticos, tendo apenas diferenças de arredondamento numérico.""").style({"text-align": "left"})], widths=[3, 1])
+
+
+@app.cell(hide_code=True)
+def _(SINTESE, mo, secao, slide):
+    h9 = secao("4.", "Por trás da cortina: o que o ABAQUS faz além disso", "󰒓", *SINTESE)
+
+    mo.vstack([slide(h9), mo.md(r"""
+    O que fizemos nesta aula é a base que o ABAQUS usa: funções de forma para aproximar uma solução real, matriz de rigidez do elemento, montagem da matriz global, imposição das condições de contorno e o sistema $\mathbf{K}\mathbf{u}=\mathbf{F}$.
+
+    As diferenças estão em como cada etapa é **generalizada** e **automatizada**:
+    """).style({"--eq-gap": "-0.5em"})])
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    | | **Nesta aula** | **No ABAQUS** |
+    |:---:|:---:|:---:|
+    | **Matriz de rigidez** | Deduzida da física: a barra como mola, $N = EA\,\Delta u/L_e$ | Princípio dos trabalhos virtuais: $\mathbf{K}^{(e)}=\int \mathbf{B}^T\mathbf{D}\,\mathbf{B}\,dV$, integrada numericamente (quadratura de Gauss) no elemento de referência $\xi\in[-1,1]$ |
+    | **Solução** | $\mathbf{K}\mathbf{u}=\mathbf{F}$, resolvido uma vez | _Standard_: resíduo $\mathbf{R}(\mathbf{u})=\mathbf{F}_{ext}-\mathbf{F}_{int}(\mathbf{u})=\mathbf{0}$ resolvido pelo método iterativo de Newton-Raphson, em incrementos (no caso linear, converge em 1 iteração) |
+    | **Elementos** | Linha linear, 1 grau de liberdade por nó | Diversos outros elementos com características distintas para cada aplicação |
+    | **Condições de contorno** | Eliminação das linhas e colunas dos nós prescritos | Também elimina os GL prescritos; restrições (MPC) e contato usam eliminação, multiplicadores de Lagrange ou penalidade |
+    | **Tensões** | $\sigma$ constante em cada elemento | Calculadas nos **pontos de integração** (os pontos de Gauss) |
+    | **Cargas distribuídas** | Forças nodais equivalentes $\int \phi_i\,q\,dx$ | **Igual!** É o que fazem `*DLOAD` e `GRAV` |
+    """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    <mark>O ABAQUS não faz nada "mágico": ele generaliza, para qualquer geometria e material, o mesmo caminho que percorremos à mão. **Mas com muito mais eficiência!**</mark>
+    """)
 
 
 @app.cell
