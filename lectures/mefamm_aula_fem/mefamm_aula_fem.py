@@ -137,7 +137,7 @@ def _(mo):
     def slide(cab, *partes, embaixo=False):
         return mo.vstack([*partes, cab] if embaixo else [cab, *partes])
 
-    return DEV, INTRO, PERS, secao, slide
+    return DEV, INTRO, PERS, SINTESE, secao, slide
 
 
 @app.cell
@@ -229,7 +229,7 @@ def _(mo):
 @app.cell
 def _(mo, nt):
     mo.md(rf"""
-    Esse documento serve tanto como _guia de aula_ como _material de estudo_ e _referência_, para qualquer **dúvida** ou **sugestão** **[clique aqui!](https://github.com/MuriloHMoreira/MEFAMM-Aula-FEM/issues){nt("Esse link aponta para uma página que cria um novo _issue_ no repositório onde esse material está salvo. Pense que é um fórum, onde cada _issue_ é um novo tema.")}**
+    Esse documento serve tanto como _guia de aula_ como _material de estudo_ e _referência_, para qualquer **dúvida** ou **sugestão** **[clique aqui!](https://github.com/MuriloHMoreira/aula_MEFAMM_FEM/issues/new){nt("Esse link aponta para uma página que cria um novo _issue_ no repositório onde esse material está salvo. Pense que é um fórum, onde cada _issue_ é um novo tema.")}**
 
     **Boa aula/leitura e bons estudos!**
     """)
@@ -2648,6 +2648,49 @@ def _(
     - O deslocamento do MEF é linear por trechos
     - Ao aumentar o número de elementos, a solução se aproxima da curva analítica
     - Neste problema, os deslocamentos nos nós coincidem com os valores analíticos, tendo apenas diferenças de arredondamento numérico.""").style({"text-align": "left"})], widths=[3, 1])
+
+
+@app.cell(hide_code=True)
+def _(SINTESE, mo, secao, slide):
+    h9 = secao("4.", "Por trás da cortina: o que o ABAQUS faz além disso", "󰒓", *SINTESE)
+
+    mo.vstack([slide(h9), mo.md(r"""
+    O que fizemos nesta aula é o **mesmo núcleo** que o ABAQUS usa: funções de forma, matriz de rigidez do elemento, montagem, condições de contorno e o sistema $\mathbf{K}\mathbf{u}=\mathbf{F}$.
+
+    As diferenças estão em como cada etapa é **generalizada** e **automatizada**:
+    """).style({"--eq-gap": "-0.5em"})])
+    return (h9,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    | | **Nesta aula** | **No ABAQUS** |
+    |---|---|---|
+    | **Matriz de rigidez** | Deduzida da física: a barra como mola, $N = EA\,\Delta u/L_e$ | Princípio dos trabalhos virtuais: $\mathbf{K}^{(e)}=\int \mathbf{B}^T\mathbf{D}\,\mathbf{B}\,dV$, integrada numericamente (quadratura de Gauss) no elemento de referência $\xi\in[-1,1]$ |
+    | **Solução** | $\mathbf{K}\mathbf{u}=\mathbf{F}$, resolvido uma vez | _Standard_: resíduo $\mathbf{R}(\mathbf{u})=\mathbf{F}_{ext}-\mathbf{F}_{int}(\mathbf{u})=\mathbf{0}$ por Newton-Raphson, em incrementos (no caso linear, converge em 1 iteração). _Explicit_: integração no tempo, sem $\mathbf{K}$ global |
+    | **Elementos** | Linha linear, 1 grau de liberdade por nó | Equivalente: T3D2 (3 GL por nó); além de integração reduzida, elementos híbridos, quadráticos... |
+    | **Condições de contorno** | Eliminação das linhas e colunas dos nós prescritos | Também elimina os GL prescritos; restrições e contato usam eliminação, multiplicadores de Lagrange ou penalidade |
+    """)
+
+
+@app.cell(hide_code=True)
+def _(h9, mo, slide):
+    mo.vstack([slide(h9), mo.md(r"""
+    | | **Nesta aula** | **No ABAQUS** |
+    |---|---|---|
+    | **Tensões** | $\sigma$ constante em cada elemento, a partir de $(u_1-u_0)/L_e$ | Calculadas nos **pontos de integração**; o contorno "suave" do _Viewer_ é extrapolado para os nós e promediado (pós-processamento!) |
+    | **Cargas distribuídas** | Forças nodais equivalentes $\int \phi_i\,q\,dx$ | **Igual!** É o que fazem `*DLOAD` e `GRAV` |
+    | **Exatidão nos nós** | Valores nodais iguais aos analíticos | Propriedade especial do elemento linear em 1D: em malhas 2D/3D, os nós também carregam erro de discretização |
+    | **Detalhes práticos** | SI explícito, índices a partir de 0, `np.linalg.solve`, $\mathbf{R}=\mathbf{K}\mathbf{u}-\mathbf{F}$ | Sem unidades (consistência é sua!), índices a partir de 1, _solver_ esparso, reações na saída `RF` |
+    """).style({"--eq-gap": "-0.5em"})])
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    <mark>O ABAQUS não faz nada "mágico": ele generaliza, para qualquer geometria e material, o mesmo caminho que percorremos à mão.</mark>
+    """)
 
 
 @app.cell
